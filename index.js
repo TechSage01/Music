@@ -2,6 +2,11 @@ const express = require('express');
 const app = express();
 const music = require('./music');
 const port = 3300;
+const cors = require('cors');
+app.use(cors());
+app.use(cors({
+    origin: 'http://localhost:5174'
+}));
 // Get all music
 app.get("/", (req, res) => {
   res.send("Music API is working 🎵");
